@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saturn Mail - Secure Cosmic Mailing</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-wrapper">
+
+        <!-- ================= AUTH SCREEN ================= -->
+        <section id="auth-screen" class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <span class="logo-icon">🪐</span>
+                    <h2>Saturn Mail</h2>
+                    <p>Enter the cosmic communication network</p>
+                </div>
+
+                <!-- Tab Headers -->
+                <div class="auth-tabs">
+                    <button id="tab-login" class="auth-tab active">Log In</button>
+                    <button id="tab-register" class="auth-tab">Create Account</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="form-login" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <div class="input-addon-wrapper">
+                            <input type="text" id="login-username" placeholder="e.g. rohit" required autocomplete="off">
+                            <span class="domain-tag">@saturn.nova</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" value="saturn234" required>
+                        <span class="help-text">Password is locked to 'saturn234' for easy testing.</span>
+                    </div>
+                    <button type="submit" class="auth-btn">Launch Inbox</button>
+                </form>
+
+                <!-- Register Form (Hidden initially) -->
+                <form id="form-register" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="register-username">Choose Username</label>
+                        <div class="input-addon-wrapper">
+                            <input type="text" id="register-username" placeholder="e.g. amit" required autocomplete="off">
+                            <span class="domain-tag">@saturn.nova</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password (Default)</label>
+                        <input type="text" id="register-password" value="saturn234" readonly>
+                        <span class="help-text">All accounts share the 'saturn234' testing password.</span>
+                    </div>
+                    <button type="submit" class="auth-btn register">Register Account</button>
+                </form>
+                
+                <div id="auth-error" class="error-banner hidden">Error goes here</div>
+            </div>
+        </section>
+
+
+        <!-- ================= MAIN MAIL DASHBOARD ================= -->
+        <section id="dashboard-screen" class="dashboard-container hidden">
+            <!-- Header Bar -->
+            <header class="dash-header">
+                <div class="logo-area">
+                    <span class="logo-icon">🪐</span>
+                    <span class="logo-text">Saturn Mail</span>
+                </div>
+                <div class="search-area">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search mail by sender, recipient, or subject...">
+                </div>
+                <div class="user-badge">
+                    <span class="avatar-icon">🧑‍🚀</span>
+                    <span id="active-user-display" class="user-email">user@saturn.nova</span>
+                </div>
+            </header>
+
+            <!-- Main Work Area -->
+            <div class="dash-body">
+                
+                <!-- Column 1: Navigation Sidebar -->
+                <aside class="sidebar">
+                    <button id="btn-compose" class="compose-btn">
+                        <span class="compose-icon">✏️</span>
+                        <span>Compose</span>
+                    </button>
+                    
+                    <nav class="folder-nav">
+                        <button class="nav-item active" data-folder="inbox">
+                            <span class="nav-icon">📥</span>
+                            <span class="nav-label">Inbox</span>
+                            <span id="badge-inbox" class="nav-badge hidden">0</span>
+                        </button>
+                        <button class="nav-item" data-folder="sent">
+                            <span class="nav-icon">📤</span>
+                            <span class="nav-label">Sent</span>
+                        </button>
+                        <button class="nav-item" data-folder="starred">
+                            <span class="nav-icon">⭐</span>
+                            <span class="nav-label">Starred</span>
+                            <span id="badge-starred" class="nav-badge hidden">0</span>
+                        </button>
+                        <button class="nav-item" data-folder="trash">
+                            <span class="nav-icon">🗑️</span>
+                            <span class="nav-label">Trash</span>
+                        </button>
+                    </nav>
+
+                    <div class="sidebar-footer">
+                        <button id="btn-logout" class="logout-btn">Sign Out</button>
+                    </div>
+                </aside>
+
+                <!-- Column 2: Email List Panel -->
+                <section class="email-list-panel">
+                    <div class="panel-header">
+                        <h2 id="current-folder-title">Inbox</h2>
+                        <span id="email-count-tag" class="count-tag">0 messages</span>
+                    </div>
+                    <div id="email-list-container" class="email-list-container">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </section>
+
+                <!-- Column 3: Full Email Viewer Panel -->
+                <section class="email-viewer-panel">
+                    <!-- Empty/No Selection State -->
+                    <div id="viewer-empty-state" class="viewer-empty-state">
+                        <span class="empty-icon">📨</span>
+                        <h3>No Conversation Selected</h3>
+                        <p>Click on any message in the list panel to load its complete details and action options.</p>
+                    </div>
+
+                    <!-- Active Mail Viewer -->
+                    <div id="viewer-content" class="viewer-content hidden">
+                        <div class="viewer-actions">
+                            <button id="btn-viewer-star" class="viewer-action-btn" title="Star Email">⭐ Star</button>
+                            <button id="btn-viewer-delete" class="viewer-action-btn delete" title="Move to Trash">🗑️ Delete</button>
+                        </div>
+                        
+                        <div class="email-headers">
+                            <h2 id="view-subject">Subject of the Email</h2>
+                            <div class="sender-info-row">
+                                <span class="sender-avatar">🪐</span>
+                                <div class="sender-details">
+                                    <div class="from-row">From: <strong id="view-from">sender@saturn.nova</strong></div>
+                                    <div class="to-row">To: <span id="view-to">recipient@saturn.nova</span></div>
+                                </div>
+                                <span id="view-date" class="email-date">June 25, 2026, 12:00 PM</span>
+                            </div>
+                        </div>
+
+                        <div id="view-body" class="email-body">
+                            <!-- Body text goes here -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+
+        <!-- ================= COMPOSE MAIL MODAL ================= -->
+        <div id="compose-modal" class="modal-overlay hidden">
+            <div class="modal-card compose-card">
+                <div class="modal-header">
+                    <h3>New Message</h3>
+                    <button id="btn-close-compose" class="close-modal-btn">&times;</button>
+                </div>
+                <form id="form-compose" class="compose-form">
+                    <div class="form-group">
+                        <label for="compose-to">To</label>
+                        <input type="text" id="compose-to" placeholder="username or username@saturn.nova" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="compose-subject">Subject</label>
+                        <input type="text" id="compose-subject" placeholder="Subject" required autocomplete="off">
+                    </div>
+                    <div class="form-group flex-grow">
+                        <textarea id="compose-body" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <div id="compose-error" class="error-banner hidden">Error</div>
+                    <div class="compose-actions">
+                        <button type="button" id="btn-discard" class="btn btn-secondary">Discard</button>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
